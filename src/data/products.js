@@ -1,0 +1,53 @@
+export const categories = [
+  { id: 'interior', name: 'Plantas de Interior', icon: '🌿', description: 'Ideales para darle vida a tu hogar u oficina.' },
+  { id: 'suculentas', name: 'Suculentas y Cactus', icon: '🌵', description: 'Bajo mantenimiento y perfectas para principiantes.' },
+  { id: 'exterior', name: 'Plantas de Exterior', icon: '🪴', description: 'Resistentes al sol para patios, terrazas y balcones.' },
+  { id: 'maceteros', name: 'Maceteros y Sustratos', icon: '🏺', description: 'Cerámica, greda y sustratos preparados.' },
+];
+
+export const products = [
+  {
+    id: 1,
+    nombre: 'Monstera Deliciosa',
+    categorias: 'Plantas de Interior',
+    precio: 14990,
+    stock: 12,
+    descripcion: 'Planta tropical de hojas grandes y caladas. Requiere luz indirecta brillante.',
+    imagen: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=500',
+    blog: 'Originaria de las selvas tropicales de Centroamérica, la Monstera Deliciosa es famosa por los cortes naturales en sus hojas, llamados fenestraciones. Estos aparecen a medida que la planta madura y recibe buena iluminación indirecta.',
+    consejo: 'Limpia sus hojas con un paño húmedo una vez al mes para retirar el polvo y riega solo cuando los primeros 3 cm de tierra estén secos.',
+  },
+  {
+    id: 2,
+    nombre: 'Sansevieria (Lengua de Suegra)',
+    categorias: 'Plantas de Interior',
+    precio: 9990,
+    stock: 20,
+    descripcion: 'Purificadora de aire y muy resistente. Tolera poca luz y riegos espaciados.',
+    imagen: 'https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=500',
+    blog: 'La Sansevieria es una de las plantas más recomendadas para interiores porque libera oxígeno incluso durante la noche y se adapta tanto a habitaciones luminosas como a rincones con semisombra.',
+    consejo: 'Evita el exceso de agua: es la principal causa de pudrición de sus raíces. En invierno basta con regarla cada 3 semanas.',
+  },
+  {
+    id: 3,
+    nombre: 'Echeveria Elegans',
+    categorias: 'Suculentas y Cactus',
+    precio: 4500,
+    stock: 25,
+    descripcion: 'Suculenta en forma de roseta con tonos verde azulado, ideal para ventanas soleadas.',
+    imagen: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=500',
+    blog: 'Las suculentas almacenan agua en sus hojas carnosas para sobrevivir en climas áridos. La Echeveria Elegans forma rosetas compactas que pueden tomar bordes rosados cuando reciben sol directo de la mañana.',
+    consejo: 'Usa un sustrato con buen drenaje (mezcla de tierra con perlita o arena gruesa) y riega directo a la base sin mojar el centro de la roseta.',
+  },
+  {
+    id: 4,
+    nombre: 'Lavanda Inglesa',
+    categorias: 'Plantas de Exterior',
+    precio: 6990,
+    stock: 15,
+    descripcion: 'Arbusto aromático de flores lilas, resistente al sol directo y atrayente de polinizadores.',
+    imagen: 'https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=500',
+    blog: 'La lavanda no solo decora balcones y jardines con su aroma relajante, también ayuda a repeler mosquitos de forma natural y atrae abejas que benefician a tus demás plantas.',
+    consejo: 'Ubícala donde reciba al menos 6 horas de sol directo al día y poda las flores secas al terminar la temporada para estimular nuevos brotes.',
+  },
+];
