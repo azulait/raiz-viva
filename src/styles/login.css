@@ -1,0 +1,139 @@
+.login-page {
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border: 1px solid #dce5dc;
+  border-radius: 16px;
+  padding: 2.2rem;
+  box-shadow: 0 10px 25px rgba(27, 67, 50, 0.08);
+}
+
+.login-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1b4332;
+  background-color: #e8f3ec;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.login-card h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.75rem;
+  color: #1b4332;
+}
+
+.login-subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 0.92rem;
+  color: #526058;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #24332b;
+}
+
+.login-form input {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #c5d1c8;
+  background-color: #fafcfa;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-form input:focus {
+  border-color: #2d6a4f;
+  background-color: #ffffff;
+}
+
+.login-btn-primary {
+  margin-top: 0.4rem;
+  padding: 0.82rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #23533a;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-btn-primary:hover {
+  background-color: #183a28;
+}
+
+.login-error {
+  background-color: #fdecec;
+  color: #9e2a2b;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.4rem 0 1.1rem;
+  color: #6b7870;
+  font-size: 0.82rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dce5dc;
+}
+
+.login-divider span {
+  padding: 0 0.75rem;
+}
+
+.login-google-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-footer-text {
+  margin-top: 1.35rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #526058;
+}
+
+.login-footer-text a {
+  color: #23533a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-footer-text a:hover {
+  text-decoration: underline;
+}

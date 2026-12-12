@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import { CartProvider } from './context/CartContext';
+import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -7,8 +9,11 @@ import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
 import Catalog from './pages/Catalog';
 import ProductDetail from './pages/ProductDetail';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import './styles/global.css';
 
+const GOOGLE_CLIENT_ID = "164552300542-nrjfvtadfk2ididlshqgc2qa9it93qpl.apps.googleusercontent.com";
 const PlaceholderPage = ({ title }) => (
   <div className="container section">
     <h1>{title}</h1>
@@ -18,6 +23,8 @@ const PlaceholderPage = ({ title }) => (
 
 export default function App() {
   return (
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <AuthProvider> 
     <CartProvider>
       <Router>
         <div className="App">
@@ -39,8 +46,8 @@ export default function App() {
                 <Route path="/contacto" element={<PlaceholderPage title="Contacto" />} />
                 <Route path="/carrito" element={<PlaceholderPage title="Carrito de Compras" />} />
                 <Route path="/checkout" element={<PlaceholderPage title="Finalizar Compra" />} />
-                <Route path="/login" element={<PlaceholderPage title="Iniciar Sesión" />} />
-                <Route path="/registro" element={<PlaceholderPage title="Registro" />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<Register />} />
                 <Route path="/perfil" element={<PlaceholderPage title="Mi Perfil" />} />
                 <Route path="/pedidos" element={<PlaceholderPage title="Mis Pedidos" />} />
               </Routes>
@@ -55,5 +62,7 @@ export default function App() {
         </div>
       </Router>
     </CartProvider>
+    </AuthProvider> 
+    </GoogleOAuthProvider>
   );
 }
