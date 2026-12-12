@@ -11,6 +11,7 @@ import Catalog from './pages/Catalog';
 import ProductDetail from './pages/ProductDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Perfil from './pages/Perfil';
 import './styles/global.css';
 
 const GOOGLE_CLIENT_ID = "164552300542-nrjfvtadfk2ididlshqgc2qa9it93qpl.apps.googleusercontent.com";
@@ -48,7 +49,7 @@ export default function App() {
                 <Route path="/checkout" element={<PlaceholderPage title="Finalizar Compra" />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/registro" element={<Register />} />
-                <Route path="/perfil" element={<PlaceholderPage title="Mi Perfil" />} />
+                <Route path="/perfil" element={<Perfil/>} />
                 <Route path="/pedidos" element={<PlaceholderPage title="Mis Pedidos" />} />
               </Routes>
             </main>

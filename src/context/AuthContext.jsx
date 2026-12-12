@@ -70,10 +70,37 @@ export function AuthProvider({ children }) {
     return { ok: true };
   };
 
+  const updateProfile = ({ name, phone = "", region = "", comuna = "" }) => {
+    if (!user) return { ok: false, message: "No hay una sesión activa." };
+    const cleanName = (name || "").trim();
+    if (!cleanName) return { ok: false, message: "El nombre no puede quedar vacío." };
+
+    const updated = { ...user, name: cleanName, phone: phone.trim(), region, comuna };
+    setUser(updated);
+    setAccounts((prev) =>
+      prev.map((a) =>
+        a.email === user.email
+          ? { ...a, name: updated.name, phone: updated.phone, region: updated.region, comuna: updated.comuna }
+          : a
+      )
+    );
+    return { ok: true, message: "Datos del perfil actualizados." };
+  };
+
   const logoutUser = () => setUser(null);
 
   return (
-    <AuthContext.Provider value={{ user, accounts, registerAccount, loginWithCredentials, loginWithGoogle, logoutUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        accounts,
+        registerAccount,
+        loginWithCredentials,
+        loginWithGoogle,
+        updateProfile,
+        logoutUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
