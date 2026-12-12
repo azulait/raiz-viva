@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getProducts } from '../services/productService';
+import { useCart } from '../context/CartContext';
 
 export default function Catalog() {
   const [plants, setPlants] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('Todas');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     getProducts()
@@ -52,6 +54,17 @@ export default function Catalog() {
             <div className="blog-card-body">
               <h3>{plant.nombre}</h3>
               <p className="catalog-price">${plant.precio.toLocaleString('es-CL')}</p>
+              <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    addToCart(plant, 1);
+                  }}
+                >
+                  Añadir al carrito
+                </button>
             </div>
           </Link>
         ))}

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { products, categories } from '../data/products';
+import { useCart } from '../context/CartContext';
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
+  const { addToCart } = useCart();
 
   return (
     <div>
@@ -36,7 +38,12 @@ export default function Home() {
                 <Link to={`/producto/${product.id}`} className="btn-outline" style={{ flex: 1, textAlign: 'center' }}>
                   Ver Detalles
                 </Link>
-                <button className="btn-primary" style={{ flex: 1 }}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ flex: 1 }}
+                  onClick={() => addToCart(product, 1)}
+                >
                   Agregar
                 </button>
               </div>

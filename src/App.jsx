@@ -12,6 +12,11 @@ import ProductDetail from './pages/ProductDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Perfil from './pages/Perfil';
+import Carrito from './pages/Carrito';
+import Checkout from './pages/Checkout';
+import CompraExitosa from './pages/CompraExitosa';
+import PagoError from './pages/PagoError';
+
 import './styles/global.css';
 
 const GOOGLE_CLIENT_ID = "164552300542-nrjfvtadfk2ididlshqgc2qa9it93qpl.apps.googleusercontent.com";
@@ -45,12 +50,14 @@ export default function App() {
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:id" element={<BlogDetail />} />
                 <Route path="/contacto" element={<PlaceholderPage title="Contacto" />} />
-                <Route path="/carrito" element={<PlaceholderPage title="Carrito de Compras" />} />
-                <Route path="/checkout" element={<PlaceholderPage title="Finalizar Compra" />} />
+                <Route path="/carrito" element={<Carrito />} />
+                <Route path="/checkout" element={<Checkout />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/registro" element={<Register />} />
                 <Route path="/perfil" element={<Perfil/>} />
                 <Route path="/pedidos" element={<PlaceholderPage title="Mis Pedidos" />} />
+                <Route path="/compra-exitosa" element={<CompraExitosa />} />
+                <Route path="/pago-error" element={<PagoError />} />
               </Routes>
             </main>
 

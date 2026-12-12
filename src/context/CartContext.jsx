@@ -12,6 +12,17 @@ export function CartProvider({ children }) {
     localStorage.setItem('raiz_viva_cart', JSON.stringify(cart));
   }, [cart]);
 
+  const [lastOrder, setLastOrder] = useState(() => {
+    const saved = localStorage.getItem('raiz_viva_last_order');
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  useEffect(() => {
+    if (lastOrder) {
+      localStorage.setItem('raiz_viva_last_order', JSON.stringify(lastOrder));
+    }
+  }, [lastOrder]);
+
   const addToCart = (product, quantity = 1) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
@@ -40,12 +51,37 @@ export function CartProvider({ children }) {
 
   const clearCart = () => setCart([]);
 
+  const processPaymentOrder = ({ customer, delivery }) => {
+    const forceSuccess = localStorage.getItem('raiz_viva_retry_force_success') === 'true';
+    const isSuccess = forceSuccess ? true : Math.random() >= 0.5;
+
+    if (isSuccess) {
+      localStorage.removeItem('raiz_viva_retry_force_success');
+    } else {
+      localStorage.setItem('raiz_viva_retry_force_success', 'true');
+    }
+
+    const order = {
+      number: `RV-${Date.now().toString().slice(-6)}`,
+      date: new Date().toLocaleString('es-CL'),
+      customer,
+      delivery,
+      items: cart,
+      total: totalPrice,
+      status: isSuccess ? 'approved' : 'error',
+    };
+
+    setLastOrder(order);
+    if (isSuccess) clearCart();
+    return isSuccess;
+  };
+
   const totalItems = cart.reduce((acc, item) => acc + item.cantidad, 0);
   const totalPrice = cart.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice }}
+      value={{ cart, lastOrder,addToCart, removeFromCart, updateQuantity, clearCart, processPaymentOrder, totalItems, totalPrice }}
     >
       {children}
     </CartContext.Provider>
