@@ -61,8 +61,8 @@ export default function ProductDetail() {
 
           <p className="stock-info">
             {plant.stock > 0
-              ? `✅ Stock disponible: ${plant.stock} unidades`
-              : '❌ Producto agotado'}
+              ? `Stock disponible: ${plant.stock} unidades`
+              : 'Producto agotado'}
           </p>
 
           {plant.stock > 0 && (
@@ -105,7 +105,7 @@ export default function ProductDetail() {
 
           <div style={{ marginTop: '0.75rem' }}>
             <Link to={`/blog/${plant.id}`} style={{ color: 'var(--primary)', fontWeight: 600 }}>
-              📖 Ver guía y consejos de cuidado de esta planta →
+              Ver guía y consejos de cuidado de esta planta →
             </Link>
           </div>
         </div>

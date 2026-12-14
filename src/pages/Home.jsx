@@ -76,17 +76,17 @@ export default function Home() {
         <h2 className="section-title">¿Por qué elegir Raíz Viva?</h2>
         <div className="grid-3">
           <div className="card" style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '2rem' }}>🌱</span>
+            <span style={{ fontSize: '2rem' }}></span>
             <h3>Plantas Sanas</h3>
             <p style={{ color: 'var(--text-muted)' }}>Seleccionamos y aclimata­mos cada ejemplar antes del envío.</p>
           </div>
           <div className="card" style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '2rem' }}>📖</span>
+            <span style={{ fontSize: '2rem' }}></span>
             <h3>Guía de Cuidados</h3>
             <p style={{ color: 'var(--text-muted)' }}>Cada compra incluye ficha de riego, luz y sustrato ideal.</p>
           </div>
           <div className="card" style={{ textAlign: 'center' }}>
-            <span style={{ fontSize: '2rem' }}>🚚</span>
+            <span style={{ fontSize: '2rem' }}></span>
             <h3>Envío Seguro</h3>
             <p style={{ color: 'var(--text-muted)' }}>Empaque especial para que tus plantas lleguen intactas.</p>
           </div>

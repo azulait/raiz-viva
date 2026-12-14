@@ -16,6 +16,8 @@ import Carrito from './pages/Carrito';
 import Checkout from './pages/Checkout';
 import CompraExitosa from './pages/CompraExitosa';
 import PagoError from './pages/PagoError';
+import Nosotros from './pages/Nosotros';
+import Contacto from './pages/Contacto';
 
 import './styles/global.css';
 
@@ -46,10 +48,10 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogo" element={<Catalog />} />
                 <Route path="/producto/:id" element={<ProductDetail />} />
-                <Route path="/nosotros" element={<PlaceholderPage title="Sobre Nosotros" />} />
+                <Route path="/nosotros" element={<Nosotros />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:id" element={<BlogDetail />} />
-                <Route path="/contacto" element={<PlaceholderPage title="Contacto" />} />
+                <Route path="/contacto" element={<Contacto />} />
                 <Route path="/carrito" element={<Carrito />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/login" element={<Login />} />
