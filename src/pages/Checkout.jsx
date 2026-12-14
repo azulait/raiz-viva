@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
 const PENDING_PAYMENT_KEY = 'raiz_viva_pending_payment';
+const WEBPAY_CREAR_URL = 'http://localhost:8080/api/webpay/crear';
 
 const INITIAL_FORM = {
   name: '', email: '', phone: '', street: '', depto: '', region: '', comuna: '', notes: '',
@@ -27,9 +28,9 @@ const inputStyle = {
 export default function Checkout() {
   const { user } = useAuth();
   const { cart, totalPrice } = useCart();
-  const navigate = useNavigate();
   const [form, setForm] = useState(INITIAL_FORM);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -59,7 +60,7 @@ export default function Checkout() {
 
   const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     const missing = FIELDS.some((f) => f.required && !form[f.key].trim());
     if (missing) {
@@ -68,27 +69,62 @@ export default function Checkout() {
     }
 
     setError('');
-    const pendingOrder = {
-      token: `WP-${Date.now()}`,
-      customer: {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-      },
-      delivery: {
-        street: form.street.trim(),
-        depto: form.depto.trim(),
-        region: form.region.trim(),
-        comuna: form.comuna.trim(),
-        notes: form.notes.trim(),
-      },
-      items: cart,
-      total: totalPrice,
-      createdAt: new Date().toISOString(),
-    };
+    setLoading(true);
 
-    sessionStorage.setItem(PENDING_PAYMENT_KEY, JSON.stringify(pendingOrder));
-    navigate('/portal-webpay');
+    try {
+      const res = await fetch(WEBPAY_CREAR_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: Math.round(totalPrice) }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.url || !data.token) {
+        setError(data.error || 'No se pudo iniciar el pago con Webpay.');
+        setLoading(false);
+        return;
+      }
+
+      // Guardamos el resumen en sessionStorage con el token real de Webpay
+      const pendingOrder = {
+        token: data.token,
+        buyOrder: data.buyOrder,
+        customer: {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+        },
+        delivery: {
+          street: form.street.trim(),
+          depto: form.depto.trim(),
+          region: form.region.trim(),
+          comuna: form.comuna.trim(),
+          notes: form.notes.trim(),
+        },
+        items: cart,
+        total: totalPrice,
+        createdAt: new Date().toISOString(),
+      };
+
+      sessionStorage.setItem(PENDING_PAYMENT_KEY, JSON.stringify(pendingOrder));
+
+      // Redirección POST obligatoria hacia Webpay
+      const webpayForm = document.createElement('form');
+      webpayForm.method = 'POST';
+      webpayForm.action = data.url;
+
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'token_ws';
+      input.value = data.token;
+
+      webpayForm.appendChild(input);
+      document.body.appendChild(webpayForm);
+      webpayForm.submit();
+    } catch {
+      setError('Error de conexión con el servidor de pagos.');
+      setLoading(false);
+    }
   };
 
   return (
@@ -115,8 +151,8 @@ export default function Checkout() {
 
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
             <Link to="/carrito" className="btn-outline">Volver al Carrito</Link>
-            <button type="submit" className="btn-primary">
-              Pagar (${totalPrice.toLocaleString('es-CL')})
+            <button type="submit" className="btn-primary" disabled={loading}>
+              {loading ? 'Conectando con Webpay...' : `Pagar con Webpay ($${totalPrice.toLocaleString('es-CL')})`}
             </button>
           </div>
         </form>

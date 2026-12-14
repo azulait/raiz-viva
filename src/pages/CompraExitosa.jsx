@@ -1,50 +1,25 @@
-import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { useEffect } from "react";
+import { useSearchParams, Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 export default function CompraExitosa() {
-  const { lastOrder } = useCart();
+  const [searchParams] = useSearchParams();
+  const { clearCart } = useCart(); 
+  const orden = searchParams.get("orden");
+  const monto = searchParams.get("monto");
+
+  useEffect(() => {
+    if (clearCart) clearCart();
+  }, []);
 
   return (
-    <section className="container section">
-      <h1 className="section-title">¡Compra Exitosa!</h1>
-      <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        {lastOrder ? (
-          <>
-            <p>
-              <strong>Orden:</strong> {lastOrder.number} · <strong>Fecha:</strong> {lastOrder.date}
-            </p>
-            <p>
-              <strong>Cliente:</strong> {lastOrder.customer?.name} ({lastOrder.customer?.email})
-            </p>
-            <p>
-              <strong>Entrega:</strong> {lastOrder.delivery?.street}
-              {lastOrder.delivery?.depto ? `, ${lastOrder.delivery.depto}` : ''} —{' '}
-              {lastOrder.delivery?.comuna}, {lastOrder.delivery?.region}
-            </p>
-
-            <ul style={{ paddingLeft: '1.2rem', margin: '0.25rem 0' }}>
-              {(lastOrder.items || []).map((item) => (
-                <li key={item.id}>
-                  {item.nombre} x{item.cantidad} — $
-                  {(Number(item.precio || 0) * item.cantidad).toLocaleString('es-CL')}
-                </li>
-              ))}
-            </ul>
-
-            <div className="price" style={{ fontSize: '1.25rem' }}>
-              Total pagado: ${Number(lastOrder.total || 0).toLocaleString('es-CL')}
-            </div>
-          </>
-        ) : (
-          <p>Tu pedido fue procesado correctamente.</p>
-        )}
-
-        <div style={{ marginTop: '0.5rem' }}>
-          <Link to="/catalogo" className="btn-primary">
-            Seguir Comprando
-          </Link>
-        </div>
-      </div>
-    </section>
+    <div className="container section" style={{ textAlign: "center" }}>
+      <h1>¡Pago realizado con éxito!</h1>
+      {orden && <p>Orden de compra: <strong>{orden}</strong></p>}
+      {monto && <p>Total pagado: <strong>${Number(monto).toLocaleString("es-CL")}</strong></p>}
+      <Link to="/catalogo" className="btn-primary" style={{ marginTop: "1rem" }}>
+        Seguir comprando
+      </Link>
+    </div>
   );
 }
