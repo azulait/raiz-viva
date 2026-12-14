@@ -20,6 +20,7 @@ import AdminPanel from "./pages/AdminPanel";
 import Nosotros from './pages/Nosotros';
 import Contacto from './pages/Contacto';
 import './styles/global.css';
+import WebpayPortalPage from "./pages/WebpayPortalPage";
 
 const GOOGLE_CLIENT_ID = "164552300542-nrjfvtadfk2ididlshqgc2qa9it93qpl.apps.googleusercontent.com";
 const PlaceholderPage = ({ title }) => (
@@ -60,6 +61,7 @@ export default function App() {
                 <Route path="/perfil" element={<Perfil/>} />
                 <Route path="/compra-exitosa" element={<CompraExitosa />} />
                 <Route path="/pago-error" element={<PagoError />} />
+                <Route path="/portal-webpay" element={<WebpayPortalPage />} />
               </Routes>
             </main>
 

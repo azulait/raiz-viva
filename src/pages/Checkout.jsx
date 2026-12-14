@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
+const PENDING_PAYMENT_KEY = 'raiz_viva_pending_payment';
+
 const INITIAL_FORM = {
   name: '', email: '', phone: '', street: '', depto: '', region: '', comuna: '', notes: '',
 };
@@ -24,7 +26,7 @@ const inputStyle = {
 
 export default function Checkout() {
   const { user } = useAuth();
-  const { cart, totalPrice, processPaymentOrder } = useCart();
+  const { cart, totalPrice } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState(INITIAL_FORM);
   const [error, setError] = useState('');
@@ -66,14 +68,27 @@ export default function Checkout() {
     }
 
     setError('');
-    const ok = processPaymentOrder({
-      customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
-      delivery: {
-        street: form.street.trim(), depto: form.depto.trim(),
-        region: form.region.trim(), comuna: form.comuna.trim(), notes: form.notes.trim(),
+    const pendingOrder = {
+      token: `WP-${Date.now()}`,
+      customer: {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
       },
-    });
-    navigate(ok ? '/compra-exitosa' : '/pago-error');
+      delivery: {
+        street: form.street.trim(),
+        depto: form.depto.trim(),
+        region: form.region.trim(),
+        comuna: form.comuna.trim(),
+        notes: form.notes.trim(),
+      },
+      items: cart,
+      total: totalPrice,
+      createdAt: new Date().toISOString(),
+    };
+
+    sessionStorage.setItem(PENDING_PAYMENT_KEY, JSON.stringify(pendingOrder));
+    navigate('/portal-webpay');
   };
 
   return (
