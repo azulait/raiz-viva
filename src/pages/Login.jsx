@@ -23,9 +23,9 @@ export default function Login() {
   const { loginWithCredentials, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = loginWithCredentials({ email, password });
+    const result = await loginWithCredentials({ email, password });
 
     if (!result.ok) {
       setError(result.message);
@@ -36,7 +36,7 @@ export default function Login() {
     navigate("/");
   };
 
-  const handleGoogleSuccess = (credentialResponse) => {
+  const handleGoogleSuccess = async (credentialResponse) => {
     if (!credentialResponse.credential) {
       setError("No se recibió credencial válida de Google.");
       return;
@@ -44,7 +44,7 @@ export default function Login() {
 
     try {
       const payload = decodeJwtPayload(credentialResponse.credential);
-      const result = loginWithGoogle({
+      const result = await loginWithGoogle({
         name: payload.name,
         email: payload.email,
         picture: payload.picture,

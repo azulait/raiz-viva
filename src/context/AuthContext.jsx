@@ -1,99 +1,169 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
-const ACCOUNTS_KEY = "raiz_viva_accounts";
-const SESSION_KEY = "raiz_viva_user";
+const STORAGE_KEY = "raizviva_auth_user";
+const API_URL = "http://localhost:8080/api/usuario";
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const toSession = (acc) => ({
-  name: acc.name,
-  email: acc.email,
-  picture: acc.picture || "",
-  phone: acc.phone || "",
-  region: acc.region || "",
-  comuna: acc.comuna || "",
-  provider: acc.provider,
+const getStored = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+// Convierte el Usuario de Java (nombre, telefono, avatar) al formato que esperan tus vistas React
+const normalizeUser = (apiUser, provider = "local") => ({
+  id: apiUser.id,
+  name: apiUser.nombre || "",
+  email: apiUser.email || "",
+  phone: apiUser.telefono || "",
+  region: apiUser.region || "",
+  comuna: apiUser.comuna || "",
+  picture: apiUser.avatar || "",
+  esAdmin: Boolean(apiUser.esAdmin),
+  provider,
 });
 
 export function AuthProvider({ children }) {
-  const [accounts, setAccounts] = useState(() => JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]"));
-  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem(SESSION_KEY) || "null"));
+  const [user, setUser] = useState(() => getStored(STORAGE_KEY, null));
 
-  useEffect(() => localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)), [accounts]);
-  useEffect(() => {
-    user ? localStorage.setItem(SESSION_KEY, JSON.stringify(user)) : localStorage.removeItem(SESSION_KEY);
-  }, [user]);
-
-  const registerAccount = ({ name, email, password, confirmPassword, phone = "", region = "", comuna = "" }) => {
-    const cleanName = name.trim();
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanPass = password.trim();
-
-    if (!cleanName || !cleanEmail) return { ok: false, message: "Completa nombre y correo." };
-    if (cleanPass.length < 6) return { ok: false, message: "La contraseña debe tener al menos 6 caracteres." };
-    if (cleanPass !== confirmPassword.trim()) return { ok: false, message: "Las contraseñas no coinciden." };
-    if (!region || !comuna) return { ok: false, message: "Selecciona región y comuna." };
-    if (accounts.some((a) => a.email === cleanEmail)) return { ok: false, message: "Ese correo ya está registrado." };
-
-    const newAcc = { name: cleanName, email: cleanEmail, password: cleanPass, phone: phone.trim(), region, comuna, provider: "local" };
-    setAccounts((prev) => [...prev, newAcc]);
-    setUser(toSession(newAcc));
-    return { ok: true };
+  const saveSession = (data) => {
+    setUser(data);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   };
 
-  const loginWithCredentials = ({ email, password }) => {
-    const cleanEmail = email.trim().toLowerCase();
-    const acc = accounts.find((a) => a.email === cleanEmail);
-    if (!acc || acc.provider !== "local" || acc.password !== password.trim()) {
-      return { ok: false, message: "Correo o contraseña incorrectos." };
+  const logoutUser = () => {
+    setUser(null);
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  const registerAccount = async ({
+    name,
+    email,
+    password,
+    confirmPassword,
+    phone = "",
+    region = "",
+    comuna = "",
+  }) => {
+    if (!name.trim()) return { ok: false, message: "Ingresa tu nombre completo." };
+    if (!emailRegex.test(email.trim())) return { ok: false, message: "Ingresa un correo válido." };
+    if (password.length < 6) return { ok: false, message: "La contraseña debe tener al menos 6 caracteres." };
+    if (password !== confirmPassword) return { ok: false, message: "Las contraseñas no coinciden." };
+
+    try {
+      const res = await fetch(`${API_URL}/registro`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: name.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+          telefono: phone.trim(),
+          region,
+          comuna,
+          avatar: "",
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        return { ok: false, message: data.message || "Error al registrar usuario." };
+      }
+
+      saveSession(normalizeUser(data, "local"));
+      return { ok: true };
+    } catch {
+      return { ok: false, message: "No se pudo conectar con el servidor." };
     }
-    setUser(toSession(acc));
-    return { ok: true };
   };
 
-  const loginWithGoogle = ({ name, email, picture }) => {
-    const cleanEmail = (email || "").trim().toLowerCase();
-    if (!cleanEmail) return { ok: false, message: "No se obtuvo el correo de Google." };
+  const loginWithCredentials = async ({ email, password }) => {
+    if (!emailRegex.test(email.trim()) || !password) {
+      return { ok: false, message: "Ingresa un correo y contraseña válidos." };
+    }
 
-    const existing = accounts.find((a) => a.email === cleanEmail);
-    const acc = existing || {
-      name: name || cleanEmail.split("@")[0],
-      email: cleanEmail,
-      picture: picture || "",
-      phone: "",
-      region: "",
-      comuna: "",
-      provider: "google",
-    };
+    try {
+      const res = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
+      });
 
-    if (!existing) setAccounts((prev) => [...prev, acc]);
-    setUser(toSession(acc));
-    return { ok: true };
+      const data = await res.json();
+      if (!res.ok) {
+        return { ok: false, message: data.message || "Correo o contraseña incorrectos." };
+      }
+
+      saveSession(normalizeUser(data, "local"));
+      return { ok: true };
+    } catch {
+      return { ok: false, message: "No se pudo conectar con el servidor." };
+    }
   };
 
-  const updateProfile = ({ name, phone = "", region = "", comuna = "" }) => {
-    if (!user) return { ok: false, message: "No hay una sesión activa." };
-    const cleanName = (name || "").trim();
-    if (!cleanName) return { ok: false, message: "El nombre no puede quedar vacío." };
+  const loginWithGoogle = async ({ name, email, picture }) => {
+    try {
+      const res = await fetch(`${API_URL}/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: name,
+          email: email.toLowerCase(),
+          avatar: picture || "",
+        }),
+      });
 
-    const updated = { ...user, name: cleanName, phone: phone.trim(), region, comuna };
-    setUser(updated);
-    setAccounts((prev) =>
-      prev.map((a) =>
-        a.email === user.email
-          ? { ...a, name: updated.name, phone: updated.phone, region: updated.region, comuna: updated.comuna }
-          : a
-      )
-    );
-    return { ok: true, message: "Datos del perfil actualizados." };
+      const data = await res.json();
+      if (!res.ok) {
+        return { ok: false, message: "No se pudo iniciar sesión con Google." };
+      }
+
+      saveSession(normalizeUser(data, "google"));
+      return { ok: true };
+    } catch {
+      return { ok: false, message: "No se pudo conectar con el servidor." };
+    }
   };
 
-  const logoutUser = () => setUser(null);
+  const updateProfile = async ({ name, phone = "", region = "", comuna = "" }) => {
+    if (!user?.id) return { ok: false, message: "Debes iniciar sesión." };
+    if (!name.trim()) return { ok: false, message: "El nombre no puede quedar vacío." };
+
+    try {
+      const res = await fetch(`${API_URL}/${user.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: name.trim(),
+          telefono: phone.trim(),
+          region,
+          comuna,
+        }),
+      });
+
+      if (!res.ok) {
+        return { ok: false, message: "No se pudieron guardar los cambios." };
+      }
+
+      const data = await res.json();
+      saveSession(normalizeUser(data, user.provider || "local"));
+      return { ok: true, message: "Datos actualizados correctamente." };
+    } catch {
+      return { ok: false, message: "No se pudo conectar con el servidor." };
+    }
+  };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        accounts,
         registerAccount,
         loginWithCredentials,
         loginWithGoogle,

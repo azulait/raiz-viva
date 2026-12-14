@@ -51,12 +51,12 @@ export default function Perfil() {
     setForm((prev) => ({ ...prev, [field]: val, ...(field === "region" ? { comuna: "" } : {}) }));
   };
 
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const res = updateProfile(form);
-    setErr(res.ok ? "" : res.message);
-    setMsg(res.ok ? res.message : "");
-  };
+ const onSubmit = async (e) => {
+  e.preventDefault();
+  const res = await updateProfile(form);
+  setErr(res.ok ? "" : res.message);
+  setMsg(res.ok ? res.message : "");
+};
 
   const onLogout = () => {
     logoutUser();

@@ -16,7 +16,7 @@ import Carrito from './pages/Carrito';
 import Checkout from './pages/Checkout';
 import CompraExitosa from './pages/CompraExitosa';
 import PagoError from './pages/PagoError';
-
+import AdminPanel from "./pages/AdminPanel";
 import './styles/global.css';
 
 const GOOGLE_CLIENT_ID = "164552300542-nrjfvtadfk2ididlshqgc2qa9it93qpl.apps.googleusercontent.com";
@@ -43,6 +43,7 @@ export default function App() {
 
             <main className="main-content">
               <Routes>
+                <Route path="/admin" element={<AdminPanel />} />
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogo" element={<Catalog />} />
                 <Route path="/producto/:id" element={<ProductDetail />} />

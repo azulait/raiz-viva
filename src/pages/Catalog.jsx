@@ -53,7 +53,7 @@ export default function Catalog() {
             <img src={plant.imagen} alt={plant.nombre} className="blog-card-img" />
             <div className="blog-card-body">
               <h3>{plant.nombre}</h3>
-              <p className="catalog-price">${plant.precio.toLocaleString('es-CL')}</p>
+              <p className="catalog-price">${Number(plant.precio || 0).toLocaleString('es-CL')}</p>
               <button
                   type="button"
                   className="btn-primary"

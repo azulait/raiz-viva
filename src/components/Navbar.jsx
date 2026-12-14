@@ -27,6 +27,14 @@ export default function Navbar() {
 
         <nav>
           <ul className="navbar-links">
+                        {user?.esAdmin && (
+              <li className="nav-item">
+                <Link className="nav-link fw-bold text-success" to="/admin">
+                  <i className="bi bi-shield-lock me-1"></i>
+                  Panel Admin
+                </Link>
+              </li>
+            )}
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/catalogo">Catálogo</Link></li>
             <li><Link to="/nosotros">Nosotros</Link></li>
