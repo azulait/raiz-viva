@@ -21,39 +21,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Productos Destacados */}
-      <section className="section container">
-        <h2 className="section-title">Productos Destacados</h2>
-        <div className="grid-4">
-          {featuredProducts.map((product) => (
-            <article key={product.id} className="card">
-              <img src={product.imagen} alt={product.nombre} className="card-img" />
-              <span className="badge">{product.categorias}</span>
-              <h3>{product.nombre}</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                {product.descripcion}
-              </p>
-              <span className="price">${product.precio.toLocaleString('es-CL')}</span>
-              <div style={{ display: 'flex', gap: '0.5rem', marginTop: 'auto' }}>
-                <Link to={`/producto/${product.id}`} className="btn-outline" style={{ flex: 1, textAlign: 'center' }}>
-                  Ver Detalles
-                </Link>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  style={{ flex: 1 }}
-                  onClick={() => addToCart(product, 1)}
-                >
-                  Agregar
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Link to="/catalogo" className="btn-outline">Ver Todos los Productos</Link>
-        </div>
-      </section>
+     
 
       {/* Categorías */}
       <section className="section" style={{ background: '#ffffff' }}>

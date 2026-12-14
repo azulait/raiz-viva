@@ -99,25 +99,41 @@ a {
 }
 
 /* Hero */
+/* Hero con contenedor totalmente transparente */
 .hero {
-  background: linear-gradient(135deg, #e8f5e9 0%, #f4f1ea 100%);
-  padding: 5rem 1.5rem;
+  background-image:
+    linear-gradient(rgba(18, 42, 31, 0.55), rgba(18, 42, 31, 0.55)),
+    url("https://content.arquitecturaydiseno.es/medio/2023/05/25/las-plantas-de-interior-proporcionan-una-amplia-variedad-de-beneficios_00000000_41b28aa4_230525113935_1280x794.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 6rem 1.5rem;
   text-align: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.hero .container {
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  max-width: 720px;
+  padding: 1.5rem;
 }
 
 .hero h1 {
-  font-size: 2.75rem;
-  color: var(--primary-dark);
+  font-size: 2.85rem;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   margin-bottom: 1rem;
 }
 
 .hero p {
-  max-width: 600px;
+  max-width: 580px;
   margin: 0 auto 2rem;
-  color: var(--text-muted);
-  font-size: 1.1rem;
+  color: #f1f5f2;
+  font-size: 1.12rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
-
 /* Secciones y Grids */
 .section {
   padding: 4rem 0;
@@ -184,7 +200,7 @@ a {
   background: var(--primary-dark);
   color: #e8f5e9;
   padding: 3rem 0 1.5rem;
-  margin-top: 4rem;
+  margin-top: 0;
 }
 
 .footer-grid {
@@ -237,34 +253,38 @@ html, body, #root {
 /* Estructura de 3 columnas solo para el centro */
 .page-layout {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 180px;
+  grid-template-columns: 165px minmax(0, 1fr) 165px;
   flex: 1;
   width: 100%;
 }
 
 .main-content {
   width: 100%;
+  padding-bottom: 3rem;
 }
 
-/* Espacio reservado para tus banners laterales */
+/* Banners laterales integrados con degradado suave hacia el contenido */
 .side-banner {
-  background-color: #eef3ee; /* Color temporal para que veas el espacio */
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  background-image: url("https://img.magnific.com/fotos-premium/primer-plano-hojas-hiedra-verdes-exuberantes-enredaderas-colgando-sobre-fondo-natural_908344-281713.jpg?semt=ais_hybrid&w=740&q=80");
   background-size: cover;
-  background-position: center;
+  background-position: left center;
   background-repeat: no-repeat;
+  opacity: 0.72;
+  filter: saturate(0.88);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
 }
 
-/* Cuando tengas tus imágenes, puedes cargarlas así:
-.left-banner {
-  background-image: url('../assets/images/banner-izq.jpg');
-}
 .right-banner {
-  background-image: url('../assets/images/banner-der.jpg');
+  transform: scaleX(-1);
 }
-*/
 
 /* En pantallas pequeñas oculta los banners para que no aplasten el contenido */
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   .page-layout {
     grid-template-columns: 1fr;
   }
@@ -467,4 +487,3 @@ html, body, #root {
   font-weight: 600;
   font-size: 0.95rem;
 }
-
