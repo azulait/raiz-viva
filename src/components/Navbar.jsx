@@ -12,7 +12,6 @@ export default function Navbar() {
     navigate('/login');
   };
 
-  // Toma solo el primer nombre y lo deja en formato Título (ej: "Gabriel")
   const firstName = user?.name
     ? user.name.trim().split(' ')[0].charAt(0).toUpperCase() +
       user.name.trim().split(' ')[0].slice(1).toLowerCase()
@@ -22,7 +21,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-content">
         <Link to="/" className="navbar-brand" style={{ whiteSpace: 'nowrap' }}>
-          🌱 Raíz Viva
+          Raíz Viva
         </Link>
 
         <nav>
@@ -49,7 +48,7 @@ export default function Navbar() {
             className="btn-outline"
             style={{ whiteSpace: 'nowrap', padding: '0.45rem 0.85rem', fontSize: '0.9rem' }}
           >
-            🛒 Carrito {totalItems > 0 && `(${totalItems})`}
+            Carrito {totalItems > 0 && `(${totalItems})`}
           </Link>
 
           {user ? (

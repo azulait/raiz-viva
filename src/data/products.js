@@ -1,8 +1,8 @@
 export const categories = [
-  { id: 'interior', name: 'Plantas de Interior', icon: '🌿', description: 'Ideales para darle vida a tu hogar u oficina.' },
-  { id: 'suculentas', name: 'Suculentas y Cactus', icon: '🌵', description: 'Bajo mantenimiento y perfectas para principiantes.' },
-  { id: 'exterior', name: 'Plantas de Exterior', icon: '🪴', description: 'Resistentes al sol para patios, terrazas y balcones.' },
-  { id: 'maceteros', name: 'Maceteros y Sustratos', icon: '🏺', description: 'Cerámica, greda y sustratos preparados.' },
+  { id: 'interior', name: 'Plantas de Interior', description: 'Ideales para darle vida a tu hogar u oficina.' },
+  { id: 'suculentas', name: 'Suculentas y Cactus', description: 'Bajo mantenimiento y perfectas para principiantes.' },
+  { id: 'exterior', name: 'Plantas de Exterior', description: 'Resistentes al sol para patios, terrazas y balcones.' },
+  { id: 'maceteros', name: 'Maceteros y Sustratos', description: 'Cerámica, greda y sustratos preparados.' },
 ];
 
 export const products = [
